@@ -9,7 +9,7 @@
   },
   "extension_description": {
     "description": "Description of extension",
-    "message": "सलाडिक्ट एक पेशेवर पप-अप शब्दकोश र पृष्ठ अनुवादक हो जसले बहु भाषा खोज , पृष्ठ अनुवाद, नयाँ शब्द नोटबुक र PDF  खोजीलाई समर्थ छ।"
+    "message": "सलाडिक्ट एक पेशेवर पप-अप शब्दकोश र पृष्ठ अनुवादक हो जसले बहु भाषा खोज, पृष्ठ अनुवाद र नयाँ शब्द नोटबुकलाई समर्थ छ।"
   },
   "command_toggle_active": {
     "message": "इनलाइन अनुवादक टगल गर्नुहोस्"
@@ -28,9 +28,6 @@
   },
   "command_open_caiyun": {
     "message": "LingoCloud अनुवाद खोल्नुहोस्"
-  },
-  "command_open_pdf": {
-    "message": "हालको PDF सलाडिक्टमा खोल्नुहोस् "
   },
   "command_search_clipboard": {
     "message": "स्ट्यान्डअलोन प्यानलमा क्लिपबोर्ड सामग्री खोज्नुहोस्"

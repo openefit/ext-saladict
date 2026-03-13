@@ -9,7 +9,7 @@
   },
   "extension_description": {
     "description": "Description of extension",
-    "message": "Saladict is an all-in-one professional pop-up dictionary and page translator which supports multiple search modes, page translations, new word notebook and PDF selection searching."
+    "message": "Saladict is an all-in-one professional pop-up dictionary and page translator which supports multiple search modes, page translations and a new word notebook."
   },
   "command_toggle_active": {
     "message": "Toggle inline translator"
@@ -28,9 +28,6 @@
   },
   "command_open_caiyun": {
     "message": "Open LingoCloud Translate"
-  },
-  "command_open_pdf": {
-    "message": "Open current PDF in Saladict"
   },
   "command_search_clipboard": {
     "message": "Search clipboard content in Standalone Panel"

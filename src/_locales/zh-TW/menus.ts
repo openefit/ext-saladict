@@ -7,7 +7,6 @@ export const locale: typeof _locale = {
   bing_search: 'Bing 搜尋',
   caiyuntrs: '彩雲小譯網頁翻譯',
   cambridge: '劍橋字典',
-  copy_pdf_url: '複製PDF連結到剪貼簿',
   dictcn: '海詞字典',
   etymonline: '培根字根',
   google_cn_page_translate: 'Google cn 網頁翻譯',
@@ -34,7 +33,6 @@ export const locale: typeof _locale = {
   sogou: '搜狗翻譯',
   sogou_page_translate: '搜狗網頁翻譯',
   termonline: '術語在線',
-  view_as_pdf: '在 PDF 閱讀器中開啟',
   youdao: '有道字典',
   youdao_page_translate: '有道網頁翻譯',
   youglish: 'YouGlish'

@@ -5,7 +5,6 @@ export const locale = {
   bing_search: '必应搜索',
   caiyuntrs: '彩云小译网页翻译',
   cambridge: '剑桥词典',
-  copy_pdf_url: '复制PDF链接到剪贴板',
   dictcn: '海词词典',
   etymonline: '培根词源',
   google_cn_page_translate: '谷歌cn网页翻译',
@@ -32,7 +31,6 @@ export const locale = {
   sogou: '搜狗翻译',
   sogou_page_translate: '搜狗网页翻译',
   termonline: '术语在线',
-  view_as_pdf: '在 PDF 阅读器中打开',
   youdao: '有道词典',
   youdao_page_translate: '有道网页翻译',
   youglish: 'YouGlish'

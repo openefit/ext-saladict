@@ -7,7 +7,6 @@ export const locale: typeof _locale = {
   bing_search: 'बिङ खोजी',
   caiyuntrs: 'Lingocloud पृष्ठ अनुवाद',
   cambridge: 'क्याम्ब्रिज',
-  copy_pdf_url: 'पीडीएफ यूआरएल क्लिपबोर्डमा प्रतिलिपि गर्नुहोस्',
   dictcn: 'Dictcn',
   etymonline: 'Etymonline',
   google_cn_page_translate: 'Google cn पृष्ठ अनुवाद',
@@ -35,7 +34,6 @@ export const locale: typeof _locale = {
   sogou: 'सोगो अनुवाद',
   sogou_page_translate: 'सोगो पृष्ठ अनुवाद',
   termonline: 'Termonline',
-  view_as_pdf: 'पीडीएफ भिउमा खोल्नुहोस्',
   youdao: 'यौडाओ',
   youdao_page_translate: 'यौडाओ पृष्ठ अनुवाद',
   youglish: 'यौग्लिश'
