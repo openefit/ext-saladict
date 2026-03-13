@@ -67,12 +67,6 @@ describe.skip('Context Menus', () => {
         browser.tabs.executeScript.calledWith({ file: sinon.match('youdao') })
       ).toBeTruthy()
     })
-    it('view_as_pdf', async () => {
-      browser.tabs.query.onFirstCall().returns(Promise.resolve([]))
-      browser.contextMenus.onClicked.dispatch({ menuItemId: 'view_as_pdf' })
-      await timer(0)
-      expect(openUrl).toHaveBeenCalledTimes(1)
-    })
     it('search_history', async () => {
       browser.tabs.query.onFirstCall().returns(Promise.resolve([]))
       browser.contextMenus.onClicked.dispatch({ menuItemId: 'search_history' })

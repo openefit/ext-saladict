@@ -37,10 +37,6 @@ jest.mock('@/background/context-menus', () => {
   return { init: jest.fn(() => Promise.resolve()) }
 })
 
-jest.mock('@/background/pdf-sniffer', () => {
-  return { init: jest.fn() }
-})
-
 jest.mock('@/background/sync-manager', () => {
   return { startSyncServiceInterval: jest.fn() }
 })
@@ -63,7 +59,6 @@ jest.doMock('@/_helpers/browser-api', () => {
 
 describe('Initialization', () => {
   let initMenus: jest.Mock
-  let initPdf: jest.Mock
 
   beforeAll(() => {
     browser.runtime.sendMessage.callsFake(() => Promise.resolve({}))
@@ -75,9 +70,7 @@ describe('Initialization', () => {
     jest.resetModules()
 
     const contextMenus = require('@/background/context-menus')
-    const pdfSniffer = require('@/background/pdf-sniffer')
     initMenus = contextMenus.init
-    initPdf = pdfSniffer.init
 
     browser.storage.sync.get.callsFake(() => Promise.resolve({}))
     browser.storage.sync.set.callsFake(() => Promise.resolve())
@@ -98,7 +91,6 @@ describe('Initialization', () => {
       browser.notifications.onButtonClicked.addListener.calledOnce
     ).toBeTruthy()
     expect(initMenus).toHaveBeenCalledTimes(0)
-    expect(initPdf).toHaveBeenCalledTimes(0)
   })
 
   describe('onStartup', () => {
