@@ -31,16 +31,15 @@
 ## 从源码构建
 
 ```bash
-git clone git@github.com:crimx/ext-saladict.git
+git clone https://github.com/doraemonkeys/ext-saladict.git
 cd ext-saladict
-yarn install
-yarn pdf
+npm install
 ```
 
 在项目根添加 `.env` 文件，参考 `.env.example` 格式（可留空如果你不需要这些词典）。
 
 ```bash
-yarn build
+npm run build
 ```
 
 在 `build/` 目录下可查看针对各个浏览器打包好的扩展包。

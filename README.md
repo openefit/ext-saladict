@@ -5,7 +5,7 @@
 [![Version](https://img.shields.io/github/release/doraemonkeys/ext-saladict.svg?label=version)](https://github.com/doraemonkeys/ext-saladict/releases)
 [![License](https://img.shields.io/github/license/doraemonkeys/ext-saladict.svg?colorB=44cc11)](https://github.com/doraemonkeys/ext-saladict/blob/dev/LICENSE)
 
-Chrome/Firefox WebExtension. Feature-rich inline translator with PDF support.
+Chrome/Firefox WebExtension. Feature-rich inline translator.
 
 Chrome/Firefox 浏览器插件，网页划词翻译。
 
@@ -16,7 +16,6 @@ Compared to the [original project](https://github.com/crimx/ext-saladict), this 
 - **Chrome Manifest V3 Support** — Migrated background page to service worker, added offscreen document and fetch adapter for MV3 compliance.
 - **Bing Translate Dictionary** — Added Bing Translate as a new dictionary source.
 - **Updated Dictionary Engines** — Refactored dictionary engines for MV3 compatibility with improved error handling.
-- **Enhanced PDF.js** — Improved PDF download process with redirect handling and extraction improvements.
 
 ## Downloads
 
@@ -25,22 +24,22 @@ Compared to the [original project](https://github.com/crimx/ext-saladict), this 
 
 ## Build from Source
 
-Requires Node.js 16.x and Yarn 1.x (see [.mise.toml](./.mise.toml)).
+Requires Node.js 16.x and npm.
 
 ```bash
 git clone https://github.com/doraemonkeys/ext-saladict.git
 cd ext-saladict
-yarn install
-yarn pdf
+npm install
 ```
 
 Add a `.env` file following the [`.env.example`](./.env.example) format (leave values empty if you don't use those dictionaries).
 
 ```bash
-yarn build
+npm run build
 ```
 
 Build artifacts can be found in `build/` directory:
+
 - `build/chrome/` — Chrome extension (MV3)
 - `build/firefox/` — Firefox add-on
 

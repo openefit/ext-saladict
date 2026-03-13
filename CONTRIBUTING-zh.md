@@ -13,29 +13,28 @@
 ## 如何开始
 
 ```bash
-git clone git@github.com:crimx/ext-saladict.git
+git clone https://github.com/doraemonkeys/ext-saladict.git
 cd ext-saladict
-yarn install
-yarn pdf
+npm install
 ```
 
 在项目根添加 `.env` 文件，参考 `.env.example` 格式（可留空如果你不需要这些词典）。
 
 ## 修改 UI
 
-运行 `yarn fixtures` 下载测试文件（下载完成以后不必再运行）。
+运行 `npm run fixtures` 下载测试文件（下载完成以后不必再运行）。
 
-运行 `yarn storybook` 查看所有 UI 组件。
+运行 `npm run storybook` 查看所有 UI 组件。
 
-运行 `yarn start --wextentry [entry id]` 查看特定入口。项目会运行在 Webpack 开发服务器下的虚拟扩展环境中。
+运行 `npm start -- --wextentry [entry id]` 查看特定入口。项目会运行在 Webpack 开发服务器下的虚拟扩展环境中。
 
 ## 测试
 
-运行 `yarn test`。支持所有 Jest [参数](https://jestjs.io/docs/en/cli)。
+运行 `npm test`。支持通过 `npm test -- [参数]` 传入所有 Jest [参数](https://jestjs.io/docs/en/cli)。
 
 ## 构建
 
-运行 `yarn build`。
+运行 `npm run build`。
 
 参数:
 
@@ -69,9 +68,9 @@ yarn pdf
 1. 新建 `fixtures.js` 在 `test/specs/components/dictionaries/[dictID]` 下。
    - 格式可参考其它词典。
    - 每个请求可以提供页面链接或者 axios 设置（见 `mojidict` 词典）。如果后面的请求依赖前面请求的结果，可以通过参数获得。
-1. 运行 `yarn fixtures` 下载结果。
+1. 运行 `npm run fixtures` 下载结果。
 1. 编辑 `test/specs/components/dictionaries/[dictID]/request.mock.ts`。它会在开发时拦截词典请求并返回下载好的结果。
-1. 运行 `yarn storybook`。
+1. 运行 `npm run storybook`。
 
 ### 添加测试
 
@@ -79,12 +78,12 @@ yarn pdf
 
 ## 代码格式
 
-本项目遵循 [Standard](https://standardjs.com) 的 TypeScript 变种格式。运行 `yarn lint` 可检查。
+本项目遵循 [Standard](https://standardjs.com) 的 TypeScript 变种格式。运行 `npm run lint` 可检查。
 
-如果使用 VSCode 等 IDE 请确保 *eslint* 和 *prettier* 插件已安装。或者构建的时候也会进行 TypeScript 完整检查。
+如果使用 VSCode 等 IDE 请确保 _eslint_ 和 _prettier_ 插件已安装。或者构建的时候也会进行 TypeScript 完整检查。
 
 ## Commit 格式
 
 本项目遵循 [conventional](https://conventionalcommits.org/) commit 格式。
 
-你可以在 commit 时运行 `yarn commit` 按指示选择。或者在 VSCode 中使用 [VSCode Conventional Commits](https://github.com/vivaxy/vscode-conventional-commits) 插件。
+你可以在 commit 时运行 `npm run commit` 按指示选择。或者在 VSCode 中使用 [VSCode Conventional Commits](https://github.com/vivaxy/vscode-conventional-commits) 插件。

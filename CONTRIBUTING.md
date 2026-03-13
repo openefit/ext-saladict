@@ -13,29 +13,28 @@
 ## How to get started
 
 ```bash
-git clone git@github.com:crimx/ext-saladict.git
+git clone https://github.com/doraemonkeys/ext-saladict.git
 cd ext-saladict
-yarn install
-yarn pdf
+npm install
 ```
 
 Add a `.env` file following the `.env.example` format(leave empty if you don't use these dictionaries).
 
 ## UI Tweaking
 
-Run `yarn fixtures` to download fixtures(only need to run once).
+Run `npm run fixtures` to download fixtures(only need to run once).
 
-Run `yarn storybook` to view all the components.
+Run `npm run storybook` to view all the components.
 
-Run `yarn start --wextentry [entry id]` to view a certain entry with WDS in a fake WebExtension environment.
+Run `npm start -- --wextentry [entry id]` to view a certain entry with WDS in a fake WebExtension environment.
 
 ## Testing
 
-Run `yarn test` to run Jest. Supports all the Jest [options](https://jestjs.io/docs/en/cli).
+Run `npm test` to run Jest. Supports all the Jest [options](https://jestjs.io/docs/en/cli) via `npm test -- [options]`.
 
 ## Building
 
-Run `yarn build` to start a full build.
+Run `npm run build` to start a full build.
 
 Toggle:
 
@@ -71,9 +70,9 @@ To develop the component in Storybook we need to intercept http requests from di
 1. Add `fixtures.js` at `test/specs/components/dictionaries/[dictID]`.
    - See other dictionaries for example.
    - You can offer url or axios config (See `mojidict` dictionary). All results from previous requests will be passed to the next request as array.
-1. Run `yarn fixtures` to download fixtures.
+1. Run `npm run fixtures` to download fixtures.
 1. Edit `test/specs/components/dictionaries/[dictID]/request.mock.ts`. It will intercept requests and return the downloaded fixtures.
-1. Run `yarn storybook`.
+1. Run `npm run storybook`.
 
 ### Add Testing
 
@@ -83,10 +82,10 @@ To develop the component in Storybook we need to intercept http requests from di
 
 This project follows the TypeScript variation of [Standard](https://standardjs.com) JavaScript code style.
 
-If you are using IDEs like VSCode, make sure *eslint* and *prettier* plugins are installed. Or you can just run [building command](#building) to perform a TypeScript full check.
+If you are using IDEs like VSCode, make sure _eslint_ and _prettier_ plugins are installed. Or you can just run [building command](#building) to perform a TypeScript full check.
 
 ## Commit Style
 
 This project follows [conventional](https://conventionalcommits.org/) commit style.
 
-You can run `yarn commit` and follow the instructions, or use [VSCode Conventional Commits](https://github.com/vivaxy/vscode-conventional-commits) extension in VSCode.
+You can run `npm run commit` and follow the instructions, or use [VSCode Conventional Commits](https://github.com/vivaxy/vscode-conventional-commits) extension in VSCode.

@@ -6,19 +6,18 @@
   "scripts": {
     "start": "webpack-dev-server --mode development --open --debug",
     "storybook": "start-storybook",
-    "build": "webpack --mode production",
+    "build": "node scripts/run-webpack.js --mode production",
     "postbuild": "node scripts/firefox-fix.js && node scripts/chrome-mv3-fix.js",
-    "devbuild": "webpack --mode development",
+    "devbuild": "node scripts/run-webpack.js --mode development",
     "type-check": "tsc --noEmit",
     "test": "jest --testTimeout 20000",
     "test:watch": "jest --watch",
-    "zip": "yarn neutrino-webextension-zip '!test' '!.git' '.env' 'assets/pdf' 'deps'",
+    "zip": "neutrino-webextension-zip '!test' '!.git' '.env' 'deps'",
     "postinstall": "node scripts/setup-env.js",
     "commit": "git-cz",
     "release": "standard-version",
     "fixtures": "node scripts/fixtures.js",
-    "lint": "eslint src/**/*.{js,ts,tsx}",
-    "pdf": "node scripts/pdf.js"
+    "lint": "eslint src/**/*.{js,ts,tsx}"
   },
   "husky": {
     "hooks": {
@@ -31,8 +30,8 @@
     ]
   },
   "engines": {
-    "node": ">= 11.0.0",
-    "npm": ">= 6.9.0"
+    "node": ">= 16.0.0",
+    "npm": ">= 8.0.0"
   },
   "repository": {
     "type": "git",
