@@ -12,11 +12,7 @@ import { StoreAction } from '../modules'
 import { Epic, ofType } from './utils'
 import { isInNotebook, saveWord } from '@/_helpers/record-manager'
 import { message } from '@/_helpers/browser-api'
-import {
-  isPDFPage,
-  isInternalPage,
-  isStandalonePage
-} from '@/_helpers/saladict'
+import { isInternalPage, isStandalonePage } from '@/_helpers/saladict'
 import { DictID } from '@/app-config'
 import { MachineTranslateResult } from '@/components/MachineTrans/engine'
 import { MessageResponse } from '@/typings/message'
@@ -67,15 +63,15 @@ export const searchStartEpic: Epic = (action$, state$) =>
                   text: word.text,
                   payload:
                     payload && payload.payload
-                      ? { isPDF: isPDFPage(), ...payload.payload }
-                      : { isPDF: isPDFPage() }
+                      ? { isPDF: false, ...payload.payload }
+                      : { isPDF: false }
                 }
               })
               .then(res => {
-                return res;
+                return res
               })
-              .catch((err) => {
-                return { id, result: null };
+              .catch(err => {
+                return { id, result: null }
               })
         )
       ).pipe(share())

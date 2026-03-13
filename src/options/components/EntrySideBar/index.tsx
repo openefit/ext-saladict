@@ -8,7 +8,6 @@ import {
   SelectOutlined,
   BookOutlined,
   SoundOutlined,
-  FilePdfOutlined,
   DatabaseOutlined,
   LayoutOutlined,
   FlagOutlined,
@@ -117,10 +116,6 @@ export const EntrySideBar: FC<EntrySideBarProps> = props => {
             <Menu.Item key="Pronunciation">
               <SoundOutlined />
               <span>{t('nav.Pronunciation')}</span>
-            </Menu.Item>
-            <Menu.Item key="PDF">
-              <FilePdfOutlined />
-              <span>{t('nav.PDF')}</span>
             </Menu.Item>
             <Menu.Item key="ContextMenus">
               <DatabaseOutlined />

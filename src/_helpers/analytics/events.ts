@@ -16,12 +16,4 @@ export type GAEvent = GAEventFactory<
         | 'From_Context_Menus'
         | 'From_Browser_Shortcut'
     }
-  | {
-      category: 'PDF_Viewer'
-      action: 'Open_PDF_Viewer'
-      label:
-        | 'From_Browser_Action'
-        | 'From_Context_Menus'
-        | 'From_Browser_Shortcut'
-    }
 >

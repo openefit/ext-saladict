@@ -6,9 +6,7 @@ import { MatchPatternModal } from '../MatchPatternModal'
 
 export const BlackWhiteList: FC = () => {
   const { t } = useTranslate(['options', 'common'])
-  const [editingArea, setEditingArea] = useState<
-    'pdfWhitelist' | 'pdfBlacklist' | 'whitelist' | 'blacklist' | null
-  >(null)
+  const [editingArea, setEditingArea] = useState<'whitelist' | 'blacklist' | null>(null)
 
   return (
     <>
@@ -29,24 +27,6 @@ export const BlackWhiteList: FC = () => {
                 </Button>
                 <Button onClick={() => setEditingArea('whitelist')}>
                   {t('common:whitelist')}
-                </Button>
-              </>
-            )
-          },
-          {
-            key: 'PDFBlackWhiteList',
-            label: 'PDF ' + t('nav.BlackWhiteList'),
-            help: t('config.opt.pdf_blackwhitelist_help'),
-            children: (
-              <>
-                <Button
-                  style={{ marginRight: 10 }}
-                  onClick={() => setEditingArea('pdfBlacklist')}
-                >
-                  PDF {t('common:blacklist')}
-                </Button>
-                <Button onClick={() => setEditingArea('pdfWhitelist')}>
-                  PDF {t('common:whitelist')}
                 </Button>
               </>
             )

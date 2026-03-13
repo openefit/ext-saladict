@@ -249,14 +249,6 @@ export const Popup: FC<PopupProps> = props => {
     if (tabs.length > 0) {
       const url = tabs[0].url
       if (url) {
-        if (!url.startsWith('http')) {
-          const match = /pdf\/web\/viewer\.html\?file=(.*)$/.exec(url)
-          if (match) {
-            setIsShowUrlBox(true)
-            setCurrentTabUrl(decodeURIComponent(match[1]))
-            return
-          }
-        }
         setIsShowUrlBox(false)
         setCurrentTabUrl(url)
       }

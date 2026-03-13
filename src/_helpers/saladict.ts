@@ -10,8 +10,6 @@ export const isOptionsPage = () =>
 
 export const isPopupPage = () => !!(globalThis as any).__SALADICT_POPUP_PAGE__
 
-export const isPDFPage = () => !!(globalThis as any).__SALADICT_PDF_PAGE__
-
 export const isQuickSearchPage = () =>
   !!(globalThis as any).__SALADICT_QUICK_SEARCH_PAGE__
 

@@ -15,7 +15,7 @@ import { Observable } from 'rxjs'
 import { map, distinctUntilChanged, startWith } from 'rxjs/operators'
 import { message } from '@/_helpers/browser-api'
 import { reportPageView } from '@/_helpers/analytics'
-import { isPDFPage, isPopupPage, isStandalonePage } from '@/_helpers/saladict'
+import { isPopupPage, isStandalonePage } from '@/_helpers/saladict'
 
 import {
   getRootReducer,
@@ -81,8 +81,6 @@ export const createStore = async () => {
       if (isShowDictPanel) {
         if (isPopupPage()) {
           reportPageView('/popup')
-        } else if (isPDFPage()) {
-          reportPageView('/pdf-dictpanel')
         } else if (isStandalonePage()) {
           reportPageView('/standalone')
         } else {

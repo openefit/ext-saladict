@@ -35,11 +35,6 @@ export function getMachineLocales(
         'zh-CN': '全保留',
         'zh-TW': '全保留'
       },
-      'keepLF-pdf': {
-        en: 'PDF',
-        'zh-CN': '保留 PDF 换行',
-        'zh-TW': '保留 PDF 換行'
-      },
       'keepLF-webpage': {
         en: 'Webpage',
         'zh-CN': '保留网页换行',

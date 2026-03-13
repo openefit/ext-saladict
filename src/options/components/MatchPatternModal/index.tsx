@@ -13,7 +13,7 @@ import { useUpload, uploadStatus$ } from '@/options/helpers/upload'
 import { PatternItem } from './ PatternItem'
 
 export interface MatchPatternModalProps {
-  area: null | 'pdfWhitelist' | 'pdfBlacklist' | 'whitelist' | 'blacklist'
+  area: null | 'whitelist' | 'blacklist'
   onClose: () => void
 }
 
@@ -26,8 +26,6 @@ export const MatchPatternModal: FC<MatchPatternModalProps> = ({
   const uploadStatus = useObservableState(uploadStatus$, 'idle')
   const patterns = useSelector(
     state => ({
-      pdfWhitelist: state.config.pdfWhitelist,
-      pdfBlacklist: state.config.pdfBlacklist,
       whitelist: state.config.whitelist,
       blacklist: state.config.blacklist
     }),
@@ -42,8 +40,7 @@ export const MatchPatternModal: FC<MatchPatternModalProps> = ({
   }, [uploadStatus])
 
   const title = area
-    ? (area.startsWith('pdf') ? 'PDF ' : '') +
-      t(area.endsWith('hitelist') ? 'common:whitelist' : 'common:blacklist')
+    ? t(area.endsWith('hitelist') ? 'common:whitelist' : 'common:blacklist')
     : t('nav.BlackWhiteList')
 
   async function validatePatterns(rule: Rule, value: [string, string]) {

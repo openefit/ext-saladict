@@ -30,7 +30,7 @@ export interface MachineTranslateResult<ID extends DictID> {
 
 type DefaultMachineOptions<Lang extends Language> = {
   /** Keep linebreaks */
-  keepLF: 'none' | 'all' | 'webpage' | 'pdf'
+  keepLF: 'none' | 'all' | 'webpage'
   /** Source language initial state */
   slInitial: 'hide' | 'collapse' | 'full'
   tl: 'default' | Lang
@@ -69,7 +69,7 @@ export async function getMTArgs(
     options: {
       tl: 'default' | Language
       tl2: 'default' | Language
-      keepLF: 'none' | 'all' | 'webpage' | 'pdf'
+      keepLF: 'none' | 'all' | 'webpage'
     }
     options_sel: {
       tl: ReadonlyArray<'default' | Language>
@@ -85,7 +85,6 @@ export async function getMTArgs(
 ): Promise<{ sl: Language; tl: Language; text: string }> {
   if (
     options.keepLF === 'none' ||
-    (options.keepLF === 'pdf' && !payload.isPDF) ||
     (options.keepLF === 'webpage' && payload.isPDF)
   ) {
     text = text.replace(/\n+/g, ' ')
@@ -192,7 +191,7 @@ export function machineConfig<Config extends MachineDictItem<Language>>(
       ...(options as any)
     },
     options_sel: {
-      keepLF: ['none', 'all', 'webpage', 'pdf'],
+      keepLF: ['none', 'all', 'webpage'],
       slInitial: ['collapse', 'hide', 'full'],
       tl: ['default', ...langs],
       tl2: ['default', ...langs],
