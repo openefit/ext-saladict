@@ -14,7 +14,6 @@ export function getAllContextMenus(): { [id: string]: ContextItem } {
     caiyuntrs: 'x',
     cambridge:
       'http://dictionary.cambridge.org/spellcheck/english-chinese-simplified/?q=%s',
-    copy_pdf_url: 'x',
     dictcn: 'https://dict.eudic.net/dicts/en/%s',
     etymonline: 'http://www.etymonline.com/index.php?search=%s',
     google_cn_page_translate: 'x',
@@ -34,7 +33,6 @@ export function getAllContextMenus(): { [id: string]: ContextItem } {
     sogou_page_translate: 'x',
     sogou: 'https://fanyi.sogou.com/#auto/zh-CHS/%s',
     termonline: 'https://www.termonline.cn/list.htm?k=%s',
-    view_as_pdf: 'x',
     youdao_page_translate: 'x',
     youdao: 'http://dict.youdao.com/w/%s',
     youglish: 'https://youglish.com/search/%s'

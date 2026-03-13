@@ -53,8 +53,6 @@ export function mergeConfig(
       case 'langCode':
         merge('langCode', val => /^(zh-CN|zh-TW|en)$/.test(val))
         break
-      case 'pdfWhitelist':
-      case 'pdfBlacklist':
       case 'whitelist':
       case 'blacklist':
         merge(key, val => Array.isArray(val))
@@ -176,10 +174,6 @@ export function mergeConfig(
   \* ----------------------------------------------- */
   oldVersion = oldConfig.version
 
-  if (oldVersion <= 10) {
-    oldVersion = 11
-    base.contextMenus.selected.unshift('view_as_pdf')
-  }
   if (oldVersion <= 11) {
     oldVersion = 12
     base.blacklist.push([

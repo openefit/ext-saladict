@@ -7,7 +7,6 @@ import {
 } from '@/_helpers/profile-manager'
 import { message } from '@/_helpers/browser-api'
 import { startSyncServiceInterval } from './sync-manager'
-import { init as initPdf } from './pdf-sniffer'
 import { ContextMenus } from './context-menus'
 import { BackgroundServer } from './server'
 import { initBadge } from './badge'
@@ -38,7 +37,6 @@ setupRequestGAListener()
 // survive service-worker restarts.  Handlers read config from state at
 // runtime rather than capturing a config parameter at registration time.
 // ---------------------------------------------------------------------------
-initPdf()
 initBadge()
 addConfigListener(({ newConfig }) => {
   setAppConfig(newConfig)

@@ -15,7 +15,6 @@ import {
 import { reportEvent } from '@/_helpers/analytics'
 import { ContextMenus } from './context-menus'
 import { BackgroundServer } from './server'
-import { openPDF } from './pdf-sniffer'
 import {
   getAppConfig,
   setAppConfig,
@@ -109,14 +108,6 @@ function onCommand(command: string) {
       reportEvent({
         category: 'Page_Translate',
         action: 'Open_Caiyun',
-        label: 'From_Browser_Shortcut'
-      })
-      break
-    case 'open-pdf':
-      openPDF()
-      reportEvent({
-        category: 'PDF_Viewer',
-        action: 'Open_PDF_Viewer',
         label: 'From_Browser_Shortcut'
       })
       break

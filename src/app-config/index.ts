@@ -88,29 +88,6 @@ function _getDefaultConfig() {
     /** panel font-size */
     fontSize: 13,
 
-    /** sniff pdf request */
-    pdfSniff: false,
-    /**
-     * Open PDF viewer in standalone panel.
-     * 'manual': do not redirect on web requests
-     */
-    pdfStandalone: '' as '' | 'always' | 'manual',
-    /** URLs, [regexp.source, match_pattern] */
-    pdfWhitelist: [] as [string, string][],
-    /** URLs, [regexp.source, match_pattern] */
-    // tslint:disable-next-line: no-unnecessary-type-assertion
-    pdfBlacklist: [
-      ['^(http|https)://[^/]*?cnki\\.net(/.*)?$', '*://*.cnki.net/*'],
-      [
-        '^(http|https)://[^/]*?googleusercontent\\.com(/.*)?$',
-        '*://*.googleusercontent.com/*'
-      ],
-      [
-        '^(http|https)://sh-download\\.weiyun\\.com(/.*)?$',
-        '*://sh-download.weiyun.com/*'
-      ]
-    ] as [string, string][],
-
     /** track search history */
     searchHistory: false,
     /** incognito mode */
@@ -338,8 +315,8 @@ function _getDefaultConfig() {
     contextMenus: {
       selected:
         isFirefox || !langCode.startsWith('zh-')
-          ? ['view_as_pdf', 'google_translate', 'saladict']
-          : ['view_as_pdf', 'caiyuntrs', 'google_translate', 'saladict'],
+          ? ['google_translate', 'saladict']
+          : ['caiyuntrs', 'google_translate', 'saladict'],
       all: getAllContextMenus()
     },
 

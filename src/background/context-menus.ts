@@ -11,8 +11,6 @@ import { I18nManager } from './i18n-manager'
 
 import { combineLatest } from 'rxjs'
 import { concatMap, filter, distinctUntilChanged } from 'rxjs/operators'
-import { openPDF, extractPDFUrl } from './pdf-sniffer'
-import { copyTextToClipboard } from './clipboard-manager'
 import { BackgroundServer } from './server'
 
 interface CreateMenuOptions {
@@ -25,7 +23,7 @@ interface CreateMenuOptions {
 
 type ContextMenusClickInfo = Pick<
   browser.contextMenus.OnClickData,
-  'menuItemId' | 'selectionText' | 'linkUrl' | 'pageUrl'
+  'menuItemId' | 'selectionText'
 >
 
 export class ContextMenus {
@@ -60,7 +58,10 @@ export class ContextMenus {
   static init = ContextMenus.getInstance
 
   static async openGoogle() {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+    const [tab] = await browser.tabs.query({
+      active: true,
+      currentWindow: true
+    })
     if (tab?.id) {
       return tryExecuteScript(
         tab.id,
@@ -73,7 +74,10 @@ export class ContextMenus {
   static async openCaiyunTrs() {
     // FF policy
     if (isFirefox) return
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+    const [tab] = await browser.tabs.query({
+      active: true,
+      currentWindow: true
+    })
     if (tab?.id) {
       return tryExecuteScript(
         tab.id,
@@ -86,7 +90,10 @@ export class ContextMenus {
   static async openYoudao() {
     // FF policy
     if (isFirefox) return
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+    const [tab] = await browser.tabs.query({
+      active: true,
+      currentWindow: true
+    })
     if (!tab?.id) return
     // inject youdao script, defaults to the active tab of the current window.
     const result = await tryExecuteScript(
@@ -167,7 +174,6 @@ export class ContextMenus {
   private handleContextMenusClick(info: ContextMenusClickInfo) {
     const menuItemId = String(info.menuItemId).replace(/_ba$/, '')
     const selectionText = info.selectionText || ''
-    const linkUrl = info.linkUrl || ''
     switch (menuItemId) {
       case 'google_page_translate':
         ContextMenus.openGoogle()
@@ -190,16 +196,6 @@ export class ContextMenus {
       case 'microsoft_page_translate':
         ContextMenus.openMicrosoftPage()
         break
-      case 'view_as_pdf':
-        openPDF(linkUrl, info.menuItemId !== 'view_as_pdf_ba')
-        break
-      case 'copy_pdf_url': {
-        const url = extractPDFUrl(info.pageUrl)
-        if (url) {
-          copyTextToClipboard(url)
-        }
-        break
-      }
       case 'saladict':
         ContextMenus.requestSelection()
         break
@@ -284,15 +280,6 @@ export class ContextMenus {
           contexts = ctx
           browserActionItems.push(id)
           break
-        case 'view_as_pdf':
-          containerCtx.add('link')
-          containerCtx.add('page')
-          contexts = ['link', 'page']
-          break
-        case 'copy_pdf_url':
-          containerCtx.add('page')
-          contexts = ['page']
-          break
         default:
           contexts = ['selection']
           break
@@ -323,12 +310,6 @@ export class ContextMenus {
       // only one item, no need for parent container
       await createContextMenu(optionList[0])
     }
-
-    await createContextMenu({
-      id: 'view_as_pdf_ba',
-      title: t('view_as_pdf'),
-      contexts: ['action']
-    })
 
     if (browserActionItems.length > 2) {
       await createContextMenu({
@@ -466,13 +447,6 @@ function reportMenusEvent(
       reportEvent({
         category: 'Page_Translate',
         action: 'Open_Youdao',
-        label
-      })
-      break
-    case 'view_as_pdf':
-      reportEvent({
-        category: 'PDF_Viewer',
-        action: 'Open_PDF_Viewer',
         label
       })
       break

@@ -27,9 +27,6 @@ module.exports = {
     'search-clipboard': {
       description: '__MSG_command_search_clipboard__'
     },
-    'open-pdf': {
-      description: '__MSG_command_open_pdf__'
-    },
     'open-quick-search': {
       description: '__MSG_command_open_quick_search__'
     },
@@ -95,8 +92,7 @@ module.exports = {
     'storage',
     'system.display',
     'tabs',
-    'unlimitedStorage',
-    'webRequest'
+    'unlimitedStorage'
   ],
 
   optional_permissions: ['clipboardRead', 'clipboardWrite'],
